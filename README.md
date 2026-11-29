@@ -33,10 +33,15 @@ The project uses **Exploratory Data Analysis (EDA)** techniques to clean, explor
 Zomato-Restaurant-Analysis/
 │
 └── visualizations/
-|    └── restaurant_analysis_charts/
-├── Zomato-data.csv
-├── Zomato_Analysis.ipynb
+|    └── Distribution of Restaurent Rating/
+|    └── Online Order Availability by Restuarent Type/
+|    └── Online Order vs Restaurent Ratings
+|    └── Restaurent Count by Type
+├── Project Requirement.docx
+├── Project Documentation
 ├── README.md
+├── Zomato_dataset.csv
+├── Zomato_Mini_PRoject.
 │
 
 ```
