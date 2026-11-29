@@ -33,8 +33,8 @@ The project uses **Exploratory Data Analysis (EDA)** techniques to clean, explor
 Zomato-Restaurant-Analysis/
 │
 └── visualizations/
-|    └── Distribution of Restaurent Rating/
-|    └── Online Order Availability by Restuarent Type/
+|    └── Distribution of Restaurent Rating
+|    └── Online Order Availability by Restuarent Type
 |    └── Online Order vs Restaurent Ratings
 |    └── Restaurent Count by Type
 ├── Project Requirement.docx
