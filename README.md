@@ -41,7 +41,7 @@ Zomato-Restaurant-Analysis/
 ├── Project Documentation
 ├── README.md
 ├── Zomato_dataset.csv
-├── Zomato_Mini_PRoject.
+├── Zomato_Mini_Project.ipynb
 │
 
 ```
