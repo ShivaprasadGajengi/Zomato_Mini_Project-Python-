@@ -1,0 +1,574 @@
+Documentation
+
+Here, I mentioned the  step by step process to practice this project.
+
+# Zomato Restaurant Data Analysis Using Python
+## Project Documentation
+
+### 1. Project Overview
+
+**Project Name:** Zomato Restaurant Data Analysis
+
+**Tools and Technologies:**
+- Python
+- Jupyter Notebook
+- Pandas
+- Matplotlib
+- Seaborn
+- NumPy
+
+**Dataset:** Zomato Restaurant Dataset
+
+**Project Type:** Exploratory Data Analysis (EDA)
+
+### 2. Project Objective
+
+The main objective of this project is to analyze restaurant data to understand customer preferences, restaurant ratings, online ordering behavior, voting patterns, and approximate restaurant costs.
+
+Using Python and its data analysis libraries, we explore the dataset, identify patterns, and generate insights that can help understand restaurant performance and customer behavior.
+
+### 3. Understanding the Dataset
+
+The dataset contains restaurant-related information with the following columns:
+
+| Column | Description |
+|---|---|
+| name | Name of the restaurant |
+| online_order | Whether online ordering is available |
+| book_table | Whether table booking is available |
+| rate | Customer rating of the restaurant |
+| votes | Number of customer votes |
+| approx_cost(for two people) | Approximate cost for two people |
+| listed_in(type) | Restaurant category |
+
+---
+
+# 4. Project Implementation – Step by Step
+
+## Step 1: Import Required Libraries
+
+**Code:**
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+**Why do we take this step?**
+
+Before analyzing data, we need to import the necessary Python libraries.
+
+Each library serves a different purpose:
+
+- **Pandas:** Used to load, manipulate, clean, and analyze datasets.
+- **NumPy:** Used for numerical calculations and mathematical operations.
+- **Matplotlib:** Used to create graphs and visualizations.
+- **Seaborn:** Used to create statistical visualizations and attractive charts.
+
+**Purpose:** To prepare the Python environment for data analysis.
+
+## Step 2: Load the Dataset
+
+**Code:**
+
+```python
+df = pd.read_csv('Zomato-data.csv')
+df
+```
+
+**Why do we take this step?**
+
+The dataset is stored in a CSV file. We use Pandas `read_csv()` to import that file into Python.
+
+The imported data is stored in a DataFrame named `df`.
+
+A DataFrame is a tabular structure containing rows and columns, similar to an Excel spreadsheet.
+
+**Purpose:** To make the dataset accessible for further analysis.
+
+## Step 3: Data Cleaning and Preparation
+
+Data cleaning is an important step because incorrect or inconsistent data can affect the accuracy of analysis.
+
+### Step 3.1: Convert the Rate Column into Float
+
+**Problem:**
+
+Initially, the rate column contained values such as:
+
+- 4.1/5
+- 3.8/5
+- 3.7/5
+
+These values are stored as text because they contain the `/5` characters.
+
+We need numerical values to perform mathematical operations such as calculating average ratings.
+
+**Code:**
+
+```python
+df['rate'] = df['rate'].str.split('/').str[0].astype(float)
+```
+
+**Explanation:**
+
+- `str.split('/')` separates the rating using `/` as the separator.
+- `str[0]` extracts the first part of the rating.
+- `astype(float)` converts the extracted value into a floating-point number.
+
+**Before:**
+
+```text
+4.1/5
+3.8/5
+3.7/5
+```
+
+**After:**
+
+```text
+4.1
+3.8
+3.7
+```
+
+**Why is this important?**
+
+We cannot directly perform numerical calculations on text values. Converting the rating into float allows us to calculate average ratings and perform comparisons.
+
+### Step 3.2: Understand Dataset Information
+
+**Code:**
+
+```python
+df.info()
+```
+
+**Why do we take this step?**
+
+We need to understand the structure of our dataset before starting the analysis.
+
+This command provides:
+
+- Number of rows and columns.
+- Column names.
+- Non-null values.
+- Data types.
+- Memory usage.
+
+**Purpose:** To understand the dataset structure and identify columns that may require cleaning.
+
+### Step 3.3: Check Missing Values
+
+**Code:**
+
+```python
+df.isnull().sum()
+```
+
+**Why do we take this step?**
+
+Missing values can affect calculations, averages, and visualizations.
+
+This command counts the missing values in each column.
+
+**Project Finding:** No null values were found in the dataset.
+
+**Purpose:** To ensure that missing data does not affect the analysis.
+
+### Step 3.4: Check Duplicate Records
+
+**Code:**
+
+```python
+df.duplicated().sum()
+```
+
+**Why do we take this step?**
+
+Duplicate records can lead to incorrect counts and misleading analytical results.
+
+This command identifies the number of completely duplicated rows.
+
+**Project Finding:** No duplicate records were found.
+
+**Purpose:** To ensure that duplicate rows do not distort the analysis.
+
+---
+
+## Step 4: Exploring Restaurant Types
+
+### Step 4.1: Count Restaurants by Type
+
+**Code:**
+
+```python
+df['listed_in(type)'].value_counts()
+```
+
+**Why do we take this step?**
+
+We want to understand how restaurants are distributed across different categories.
+
+`value_counts()` counts the number of occurrences of each unique restaurant type.
+
+**What do we learn?**
+
+- Which restaurant category has the most restaurants?
+- Which category has the fewest restaurants?
+- How are restaurants distributed across categories?
+
+**Purpose:** To understand the composition of the restaurant dataset.
+
+### Step 4.2: Calculate Total Votes by Restaurant Type
+
+**Code:**
+
+```python
+df.groupby('listed_in(type)')['votes'].sum().sort_values(ascending=False)
+```
+
+**Why do we take this step?**
+
+The number of restaurants in a category does not necessarily indicate how popular that category is.
+
+Therefore, we calculate the total customer votes received by each restaurant category.
+
+**Understanding the functions:**
+
+- `groupby()` groups restaurants according to their category.
+- `['votes']` selects the votes column.
+- `sum()` calculates total votes for each category.
+- `sort_values(ascending=False)` sorts the results from highest to lowest.
+
+**Project Findings:**
+
+| Restaurant Type | Total Votes |
+|---|---:|
+| Dining | 20,363 |
+| Other | 9,367 |
+| Cafes | 6,434 |
+| Buffet | 3,028 |
+
+**Business Insight:**
+
+Dining restaurants received the highest total votes, indicating that they attracted the most customer voting activity among the restaurant categories.
+
+---
+
+## Step 5: Identify the Most Voted Restaurant
+
+**Code:**
+
+```python
+df.loc[df['votes'].idxmax()]
+```
+
+**Why do we take this step?**
+
+After analyzing votes by restaurant category, we want to identify the individual restaurant that received the highest number of votes.
+
+**Understanding the functions:**
+
+- `df['votes']` selects the votes column.
+- `idxmax()` returns the index of the maximum value.
+- `loc[]` retrieves the complete row corresponding to that index.
+
+**Project Finding:**
+
+The most voted restaurant is Empire Restaurant.
+
+| Attribute | Value |
+|---|---|
+| Restaurant | Empire Restaurant |
+| Votes | 4,884 |
+| Rating | 4.4 |
+| Online Order | Yes |
+| Book Table | No |
+| Approximate Cost | ₹750 |
+| Restaurant Type | Other |
+
+**Business Insight:**
+
+Empire Restaurant received the highest number of votes in the dataset, making it the most voted individual restaurant.
+
+---
+
+## Step 6: Analyze Online Ordering Behavior
+
+### Step 6.1: Calculate Total Votes Based on Online Ordering
+
+**Code:**
+
+```python
+df.groupby('online_order')['votes'].sum()
+```
+
+**Why do we take this step?**
+
+We want to understand whether restaurants that provide online ordering receive more customer votes than restaurants that do not provide online ordering.
+
+**Project Findings:**
+
+| Online Order | Total Votes |
+|---|---:|
+| No | 6,770 |
+| Yes | 32,422 |
+
+**Business Insight:**
+
+Restaurants accepting online orders received considerably more total votes than restaurants without online ordering.
+
+However, this comparison does not account for the number of restaurants in each group.
+
+### Step 6.2: Calculate Average Votes Based on Online Ordering
+
+**Code:**
+
+```python
+df.groupby('online_order')['votes'].mean()
+```
+
+**Why do we take this step?**
+
+Total votes can be misleading because the number of restaurants in each group may be different.
+
+For a fairer comparison, we calculate average votes per restaurant.
+
+**Project Findings:**
+
+| Online Order | Average Votes |
+|---|---:|
+| No | 75.22 |
+| Yes | 559.00 |
+
+**Business Insight:**
+
+Restaurants accepting online orders received approximately 559 votes per restaurant, compared with approximately 75 votes for restaurants without online ordering.
+
+This indicates higher average customer voting activity among online-order restaurants.
+
+---
+
+## Step 7: Compare Average Ratings Based on Online Ordering
+
+**Code:**
+
+```python
+df.groupby('online_order')['rate'].mean()
+```
+
+**Why do we take this step?**
+
+Customer ratings help us understand how customers evaluate restaurants.
+
+We compare the average ratings of restaurants with and without online ordering to identify any differences in customer ratings.
+
+**Project Findings:**
+
+| Online Order | Average Rating |
+|---|---:|
+| No | 3.49 |
+| Yes | 3.86 |
+
+**Business Insight:**
+
+Restaurants accepting online orders have a higher average rating of approximately 3.86, compared with 3.49 for restaurants without online ordering.
+
+This shows an association between online ordering availability and higher average ratings in this dataset. It does not prove that online ordering causes better ratings.
+
+---
+
+## Step 8: Analyze Approximate Cost for Two People
+
+### Step 8.1: Count Restaurants by Cost
+
+**Code:**
+
+```python
+df['approx_cost(for two people)'].value_counts()
+```
+
+**Why do we take this step?**
+
+Customers have different spending preferences.
+
+We analyze the approximate cost for two people to understand the price distribution of restaurants.
+
+`value_counts()` tells us how many restaurants belong to each cost category.
+
+**Project Findings:**
+
+| Approximate Cost | Number of Restaurants |
+|---|---:|
+| ₹300 | 23 |
+| ₹200 | 16 |
+| ₹150 | 16 |
+| ₹400 | 15 |
+| ₹500 | 14 |
+| ₹600 | 13 |
+| ₹800 | 12 |
+
+**Observation:**
+
+₹300 is the most frequently occurring restaurant cost, with 23 restaurants.
+
+### Step 8.2: Calculate Average Restaurant Cost
+
+**Code:**
+
+```python
+df['approx_cost(for two people)'].mean()
+```
+
+**Why do we take this step?**
+
+The frequency distribution tells us which cost occurs most often, but it does not tell us the overall average spending level.
+
+We calculate the mean to understand the average approximate cost for two people.
+
+**Project Finding:**
+
+Average cost = ₹418.24
+
+**Business Insight:**
+
+The average approximate cost for two people is around ₹418, indicating the general spending level represented in this dataset.
+
+---
+
+## Step 9: Analyze Online Ordering by Restaurant Type
+
+**Code:**
+
+```python
+pd.crosstab(
+    df['listed_in(type)'],
+    df['online_order']
+)
+```
+
+**Why do we take this step?**
+
+Previously, we analyzed online ordering across all restaurants.
+
+Now we want to understand how online ordering availability differs across individual restaurant categories.
+
+For example:
+- Do Dining restaurants accept online orders more frequently?
+- Do Cafes provide online ordering?
+- Which category has more restaurants without online ordering?
+
+`pd.crosstab()` creates a frequency table between two categorical columns.
+
+**Project Findings:**
+
+| Restaurant Type | No | Yes |
+|---|---:|---:|
+| Buffet | 3 | 4 |
+| Cafes | 8 | 15 |
+| Dining | 77 | 33 |
+| Other | 2 | 6 |
+
+**Business Insight:**
+
+Dining restaurants have the highest number of restaurants in the dataset, and most of them do not accept online orders.
+
+Cafes and Other restaurants have more online-order restaurants than restaurants without online ordering.
+
+---
+
+## Step 10: Visualize Online Ordering by Restaurant Type
+
+**Code:**
+
+```python
+pd.crosstab(
+    df['listed_in(type)'],
+    df['online_order']
+).plot(
+    kind='bar',
+    stacked=True,
+    figsize=(8, 5)
+)
+
+plt.title('Online Order Availability by Restaurant Type')
+plt.xlabel('Restaurant Type')
+plt.ylabel('Number of Restaurants')
+plt.legend(title='Online Order')
+plt.xticks(rotation=0)
+plt.show()
+```
+
+**Why do we take this step?**
+
+Tables are useful for understanding exact numbers, but charts make comparisons easier and help communicate findings.
+
+We use a stacked bar chart to compare the number of restaurants accepting and not accepting online orders across categories.
+
+**Understanding the code:**
+
+- `pd.crosstab()` creates the frequency table.
+- `plot(kind='bar')` creates a bar chart.
+- `stacked=True` combines Yes and No values into stacked bars.
+- `figsize=(8,5)` sets the chart dimensions.
+- `plt.title()` adds a chart title.
+- `plt.xlabel()` and `plt.ylabel()` label the axes.
+- `plt.legend()` identifies the online-order categories.
+- `plt.show()` displays the chart.
+
+**Purpose:** To present analytical findings in a visual and understandable format.
+
+---
+
+# 5. Overall Project Findings
+
+Based on the analysis completed so far:
+
+1. No missing values or duplicate records were found.
+2. The rate column was converted from text into a numerical float format.
+3. Dining restaurants received the highest total votes among restaurant categories.
+4. Empire Restaurant received the highest individual votes, with 4,884.
+5. Restaurants accepting online orders received more total and average votes.
+6. Restaurants accepting online orders had a higher average rating of 3.86.
+7. ₹300 was the most frequently occurring approximate cost for two people.
+8. The average approximate cost for two people was ₹418.24.
+9. Dining restaurants had the highest number of restaurants without online ordering.
+
+# 6. What We Learned from This Project
+
+Through this project, we practiced:
+
+**Python and Pandas**
+- Importing datasets.
+- Working with DataFrames.
+- Data cleaning and type conversion.
+- Handling missing and duplicate records.
+- Grouping and aggregating data.
+- Sorting and filtering records.
+- Calculating averages and maximum values.
+- Creating cross-tabulations.
+
+**Data Analysis**
+- Understanding restaurant distribution.
+- Comparing customer votes.
+- Analyzing restaurant ratings.
+- Understanding online ordering behavior.
+- Analyzing approximate restaurant costs.
+- Extracting business insights from data.
+
+**Data Visualization**
+- Creating bar charts.
+- Using stacked bar charts.
+- Presenting results through Matplotlib and Seaborn.
+
+# 7. Conclusion
+
+The Zomato Restaurant Data Analysis project demonstrates how Python can be used to clean, explore, analyze, and visualize restaurant data.
+
+Through exploratory data analysis, we identified patterns in restaurant categories, customer votes, ratings, online ordering behavior, and approximate costs.
+
+The project helped us understand how raw data can be transformed into meaningful information that supports business understanding and decision-making.
+
