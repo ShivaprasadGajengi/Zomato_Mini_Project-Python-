@@ -32,12 +32,13 @@ The project uses **Exploratory Data Analysis (EDA)** techniques to clean, explor
 ```text
 Zomato-Restaurant-Analysis/
 │
-├── Zomato_Analysis.ipynb
+└── visualizations/
+|    └── restaurant_analysis_charts/
 ├── Zomato-data.csv
+├── Zomato_Analysis.ipynb
 ├── README.md
 │
-└── visualizations/
-    └── restaurant_analysis_charts/
+
 ```
 
 ## 📊 Dataset Description
